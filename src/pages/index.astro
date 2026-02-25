@@ -1,0 +1,267 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import VideoScrollExperience from '../components/VideoScrollExperience.astro';
+---
+
+<BaseLayout
+  title="Big Picture Co. | Strategic Clarity"
+  description="Big Picture Co. aligns what companies say, do, and signal through strategic evaluation."
+>
+  <section class="split-intro ghost-grid" data-split-intro>
+    <div class="intro-video-wrap" data-hero-film>
+      <video
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        src="https://www.pexels.com/download/video/35088565/"
+        class="intro-video"
+        data-hero-media
+      ></video>
+      <div class="intro-vignette"></div>
+      <div class="intro-seam" data-intro-seam></div>
+      <div class="intro-shutter intro-shutter-top" data-intro-shutter-top></div>
+      <div class="intro-shutter intro-shutter-bottom" data-intro-shutter-bottom></div>
+
+      <div class="intro-thumb intro-thumb-top" data-intro-thumb-top>
+        <video
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          src="https://www.pexels.com/download/video/34725792/"
+          class="intro-thumb-media"
+          data-intro-thumb-media
+          data-offset="2.4"
+        ></video>
+      </div>
+      <div class="intro-thumb intro-thumb-bottom" data-intro-thumb-bottom>
+        <video
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          src="https://www.pexels.com/download/video/31664047/"
+          class="intro-thumb-media"
+          data-intro-thumb-media
+          data-offset="10.8"
+        ></video>
+      </div>
+
+      <div class="intro-copy container">
+        <p class="eyebrow mb-6 text-cream/70">Strategic Documentary Intro</p>
+        <h1 class="max-w-5xl text-5xl leading-tight md:text-7xl">
+          <span class="block" data-intro-left>Most companies don't have a marketing problem.</span>
+          <span class="block" data-intro-right>They have a <span class="focus-word">clarity</span> problem.</span>
+        </h1>
+        <p class="readable mt-8 text-lg" data-intro-text>
+          Big Picture Co. evaluates whether your organization's identity, narrative, behavior, and signal are aligned. When they are not, growth gets expensive and trust decays quietly.
+        </p>
+        <a
+          href="/contact"
+          class="mt-10 inline-block border border-signal px-6 py-3 text-sm tracking-[0.12em] text-signal transition-colors hover:bg-signal hover:text-charcoal"
+          data-intro-text
+        >
+          Request a Diagnostic Conversation
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <VideoScrollExperience />
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow mb-5" data-reveal>Selected Work</p>
+      <h2 class="max-w-3xl text-4xl md:text-6xl" data-reveal>
+        Strategy corrections observed in the field.
+      </h2>
+      <div class="mt-8 grid gap-4 md:grid-cols-3" data-reveal>
+        <article class="panel p-5">
+          <p class="eyebrow mb-2 text-signal">B2B SaaS</p>
+          <p>Unified product narrative and onboarding behavior to close expectation gaps and recover trust.</p>
+        </article>
+        <article class="panel p-5">
+          <p class="eyebrow mb-2 text-signal">Healthcare Network</p>
+          <p>Mapped mission language against patient experience to resolve hidden contradiction points.</p>
+        </article>
+        <article class="panel p-5">
+          <p class="eyebrow mb-2 text-signal">Consumer Group</p>
+          <p>Re-centered portfolio decisions around one identity logic to reduce strategic noise.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pt-0">
+    <div class="container">
+      <p class="eyebrow mb-5" data-reveal>Big Picture Framework</p>
+      <div class="grid gap-4 md:grid-cols-2" data-reveal>
+        <article class="panel rounded-sm p-6">
+          <h2 class="text-3xl text-cream">Identity</h2>
+          <p class="mt-3">What you fundamentally stand for and what decisions that stance should filter.</p>
+        </article>
+        <article class="panel rounded-sm p-6">
+          <h2 class="text-3xl text-cream">Narrative</h2>
+          <p class="mt-3">How your strategy is interpreted by employees, customers, and the market.</p>
+        </article>
+        <article class="panel rounded-sm p-6">
+          <h2 class="text-3xl text-cream">Behavior</h2>
+          <p class="mt-3">How your operating choices either validate or contradict what you claim.</p>
+        </article>
+        <article class="panel rounded-sm p-6">
+          <h2 class="text-3xl text-cream">Signal</h2>
+          <p class="mt-3">The aggregate cues your company emits across product, policy, and communication.</p>
+        </article>
+      </div>
+      <a href="/framework" class="mt-8 inline-block text-signal underline-offset-4 hover:underline" data-reveal>
+        Explore the full framework
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid gap-10 md:grid-cols-2">
+      <div data-reveal>
+        <p class="eyebrow mb-5">Evaluation Process</p>
+        <h2 class="text-4xl md:text-5xl">A structured look at internal coherence.</h2>
+      </div>
+      <div class="space-y-4" data-reveal>
+        <article class="panel p-5">
+          <p class="eyebrow mb-2">01 Diagnostic Intake</p>
+          <p>Leadership interviews, strategic materials, customer touchpoints.</p>
+        </article>
+        <article class="panel p-5">
+          <p class="eyebrow mb-2">02 Alignment Mapping</p>
+          <p>Cross-check what is promised against what is experienced.</p>
+        </article>
+        <article class="panel p-5">
+          <p class="eyebrow mb-2">03 Strategic Guidance</p>
+          <p>Prioritized recommendations for restoring coherence and trust.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid gap-6 md:grid-cols-2" data-reveal>
+      <div>
+        <p class="eyebrow mb-4">Who This Is For</p>
+        <h2 class="text-4xl">Leadership teams facing strategic distortion.</h2>
+      </div>
+      <ul class="space-y-4 text-cream/80">
+        <li class="panel p-4">Organizations that have grown faster than internal clarity.</li>
+        <li class="panel p-4">Teams whose brand story and operations have diverged.</li>
+        <li class="panel p-4">Executives preparing for repositioning, funding, or transformation.</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .split-intro {
+    min-height: 100svh;
+    padding: 0;
+  }
+
+  .intro-video-wrap {
+    position: relative;
+    height: 100svh;
+    overflow: hidden;
+    border-block: 1px solid rgba(243, 236, 220, 0.12);
+  }
+
+  .intro-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.18);
+    filter: contrast(1.06) saturate(0.85) brightness(0.8);
+    will-change: transform;
+  }
+
+  .intro-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, transparent 22%, rgba(0, 0, 0, 0.7) 86%);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .intro-shutter {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: #090b0c;
+    z-index: 6;
+    will-change: transform;
+  }
+
+  .intro-shutter-top {
+    top: 0;
+  }
+
+  .intro-shutter-bottom {
+    bottom: 0;
+  }
+
+  .intro-seam {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    margin-top: -0.5px;
+    background: rgba(243, 236, 220, 0.3);
+    z-index: 8;
+  }
+
+  .intro-thumb {
+    position: absolute;
+    left: 50%;
+    width: clamp(160px, 18vw, 320px);
+    height: clamp(90px, 9vw, 180px);
+    margin-left: calc(clamp(160px, 18vw, 320px) / -2);
+    border: 1px solid rgba(243, 236, 220, 0.28);
+    background: #101214;
+    overflow: hidden;
+    z-index: 4;
+  }
+
+  .intro-thumb-top {
+    top: 14vh;
+  }
+
+  .intro-thumb-bottom {
+    bottom: 6vh;
+  }
+
+  .intro-thumb-media {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(1.04) saturate(0.86) brightness(0.8);
+  }
+
+  .intro-copy {
+    position: relative;
+    z-index: 5;
+    padding-top: clamp(16vh, 20vh, 24vh);
+    padding-inline: clamp(1.2rem, 4vw, 4rem);
+  }
+
+  @media (max-width: 900px) {
+    .intro-thumb {
+      width: 38vw;
+      height: 20vw;
+      margin-left: -19vw;
+    }
+
+    .intro-copy {
+      padding-top: 18vh;
+    }
+  }
+</style>

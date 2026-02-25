@@ -1,0 +1,43 @@
+<div id="signal-lines" aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 z-30">
+  <div class="signal-line signal-line-top"></div>
+  <div class="signal-line signal-line-bottom"></div>
+</div>
+
+<style>
+  #signal-lines {
+    height: 100vh;
+  }
+
+  .signal-line {
+    position: absolute;
+    left: -12%;
+    width: 124%;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      rgba(143, 168, 179, 0.08),
+      rgba(143, 168, 179, 0.85),
+      rgba(143, 168, 179, 0.08)
+    );
+    will-change: transform;
+  }
+
+  .signal-line-top {
+    top: 15vh;
+  }
+
+  .signal-line-bottom {
+    top: 78vh;
+    opacity: 0.65;
+  }
+
+  @media (max-width: 700px) {
+    .signal-line-top {
+      top: 12vh;
+    }
+
+    .signal-line-bottom {
+      top: 84vh;
+    }
+  }
+</style>

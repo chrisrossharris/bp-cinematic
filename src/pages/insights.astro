@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const cases = [
+  {
+    company: 'B2B SaaS Platform',
+    before: 'Strong product, fragmented strategic language across sales and onboarding.',
+    after: 'Unified narrative architecture raised close rates and reduced churn caused by expectation gaps.'
+  },
+  {
+    company: 'Healthcare Network',
+    before: 'Mission-driven messaging contradicted by patient-facing process friction.',
+    after: 'Behavioral redesign aligned operations to promise and improved trust signals.'
+  },
+  {
+    company: 'Consumer Goods Group',
+    before: 'Premium positioning with inconsistent portfolio signals and internal decision criteria.',
+    after: 'Alignment framework created clearer portfolio logic and stronger market coherence.'
+  }
+];
+---
+
+<BaseLayout title="Insights | Big Picture Co." description="Case insights showing before and after strategic alignment.">
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow mb-4" data-reveal>Insights</p>
+      <h1 class="max-w-4xl text-5xl md:text-7xl" data-reveal>Before and after alignment.</h1>
+      <p class="readable mt-6" data-reveal>
+        These are diagnostic snapshots. They show what changes when strategic clarity is treated as a system, not a campaign.
+      </p>
+    </div>
+  </section>
+
+  <section class="section pt-0">
+    <div class="container space-y-6">
+      {
+        cases.map((item) => (
+          <article class="panel grid gap-6 p-7 md:grid-cols-3" data-reveal>
+            <div>
+              <p class="eyebrow mb-2 text-signal">Case</p>
+              <h2 class="text-3xl">{item.company}</h2>
+            </div>
+            <div>
+              <p class="eyebrow mb-2">Before</p>
+              <p>{item.before}</p>
+            </div>
+            <div>
+              <p class="eyebrow mb-2">After</p>
+              <p>{item.after}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

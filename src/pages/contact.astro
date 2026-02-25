@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Contact | Big Picture Co." description="Request a diagnostic conversation.">
+  <section class="section">
+    <div class="container grid gap-10 md:grid-cols-2">
+      <div data-reveal>
+        <p class="eyebrow mb-4">Request a Diagnostic Conversation</p>
+        <h1 class="text-5xl md:text-7xl">Start with clarity.</h1>
+        <p class="mt-6 readable">
+          Share the context. We will determine whether a strategic alignment evaluation is the right intervention.
+        </p>
+      </div>
+
+      <form class="panel space-y-5 p-7" data-reveal>
+        <div>
+          <label for="name" class="block">Name</label>
+          <input id="name" name="name" type="text" class="mt-2 w-full border border-white/20 bg-transparent px-3 py-2 text-cream outline-none focus:border-signal" />
+        </div>
+        <div>
+          <label for="email" class="block">Email</label>
+          <input id="email" name="email" type="email" class="mt-2 w-full border border-white/20 bg-transparent px-3 py-2 text-cream outline-none focus:border-signal" />
+        </div>
+        <div>
+          <label for="company" class="block">Company</label>
+          <input id="company" name="company" type="text" class="mt-2 w-full border border-white/20 bg-transparent px-3 py-2 text-cream outline-none focus:border-signal" />
+        </div>
+        <div>
+          <label for="context" class="block">Strategic Context</label>
+          <textarea id="context" name="context" rows="5" class="mt-2 w-full border border-white/20 bg-transparent px-3 py-2 text-cream outline-none focus:border-signal"></textarea>
+        </div>
+        <button type="submit" class="border border-signal px-5 py-2 text-sm tracking-[0.12em] text-signal transition-colors hover:bg-signal hover:text-charcoal">
+          Submit Inquiry
+        </button>
+      </form>
+    </div>
+  </section>
+</BaseLayout>

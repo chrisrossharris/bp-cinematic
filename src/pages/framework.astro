@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Framework | Big Picture Co." description="Deep dive into the Big Picture alignment pillars.">
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow mb-4" data-reveal>The Framework</p>
+      <h1 class="max-w-4xl text-5xl md:text-7xl" data-reveal>Alignment is a systems question, not a slogan exercise.</h1>
+      <p class="readable mt-6" data-reveal>
+        The framework audits where strategic intent breaks down between your internal truth and external perception.
+      </p>
+    </div>
+  </section>
+
+  <section class="section pt-0">
+    <div class="container grid gap-3" data-pillars>
+      <article class="panel p-6" data-pillar data-open="false">
+        <button data-toggle class="flex w-full items-center justify-between text-left">
+          <h2 class="text-4xl">Identity</h2>
+          <span class="eyebrow text-signal">Expand</span>
+        </button>
+        <div class="mt-4 hidden readable" data-body>
+          <p>Clarifies strategic intent, decision rights, and non-negotiable priorities. This is the anchor that prevents drift under pressure.</p>
+        </div>
+      </article>
+
+      <article class="panel p-6" data-pillar data-open="false">
+        <button data-toggle class="flex w-full items-center justify-between text-left">
+          <h2 class="text-4xl">Narrative</h2>
+          <span class="eyebrow text-signal">Expand</span>
+        </button>
+        <div class="mt-4 hidden readable" data-body>
+          <p>Examines whether the story stakeholders hear reflects what leadership means. Misalignment here creates friction and false expectations.</p>
+        </div>
+      </article>
+
+      <article class="panel p-6" data-pillar data-open="false">
+        <button data-toggle class="flex w-full items-center justify-between text-left">
+          <h2 class="text-4xl">Behavior</h2>
+          <span class="eyebrow text-signal">Expand</span>
+        </button>
+        <div class="mt-4 hidden readable" data-body>
+          <p>Tests real operating behavior against stated commitments. Behavior is where trust is either confirmed or eroded.</p>
+        </div>
+      </article>
+
+      <article class="panel p-6" data-pillar data-open="false">
+        <button data-toggle class="flex w-full items-center justify-between text-left">
+          <h2 class="text-4xl">Signal</h2>
+          <span class="eyebrow text-signal">Expand</span>
+        </button>
+        <div class="mt-4 hidden readable" data-body>
+          <p>Measures the total pattern emitted by product experience, hiring choices, language, visual systems, and market behavior.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

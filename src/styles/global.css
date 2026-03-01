@@ -77,6 +77,86 @@ small,
   z-index: 5;
 }
 
+.transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(15, 19, 22, 0.08) 0%, rgba(15, 19, 22, 0.72) 74%),
+    linear-gradient(180deg, rgba(8, 10, 12, 0.2), rgba(8, 10, 12, 0.92));
+}
+
+.cinematic-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 75;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+.cinematic-cursor-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 58px;
+  height: 58px;
+  margin-left: -29px;
+  margin-top: -29px;
+  border: 1px solid rgba(243, 236, 220, 0.7);
+  border-radius: 9999px;
+  box-shadow: 0 0 0 1px rgba(143, 168, 179, 0.2), 0 0 32px rgba(143, 168, 179, 0.3);
+  transform: scale(0.95);
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.cinematic-cursor-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  margin-top: -3.5px;
+  border-radius: 9999px;
+  background: rgba(243, 236, 220, 0.95);
+  transition: transform 0.35s ease, background-color 0.35s ease;
+}
+
+.cinematic-cursor-label {
+  position: absolute;
+  left: 28px;
+  top: 18px;
+  color: rgba(243, 236, 220, 0.92);
+  font-size: 0.55rem;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+body[data-cursor-state='hero'] .cinematic-cursor-ring {
+  transform: scale(1.28);
+  border-color: rgba(143, 168, 179, 0.95);
+  box-shadow: 0 0 0 1px rgba(143, 168, 179, 0.45), 0 0 48px rgba(143, 168, 179, 0.38);
+}
+
+body[data-cursor-state='hero'] .cinematic-cursor-dot {
+  transform: scale(0.35);
+  background: rgba(143, 168, 179, 1);
+}
+
+body[data-cursor-state='hero'] .cinematic-cursor-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .section {
   padding: clamp(5rem, 10vh, 8rem) clamp(1.25rem, 4vw, 4rem);
 }
@@ -112,6 +192,11 @@ small,
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .transition-overlay,
+  .cinematic-cursor {
+    display: none;
+  }
+
   html {
     scroll-behavior: auto;
   }
@@ -119,6 +204,12 @@ small,
   [data-reveal] {
     opacity: 1;
     transform: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .cinematic-cursor {
+    display: none;
   }
 }
 
@@ -140,3 +231,4 @@ html.is-animating .transition-fade {
     transform: none;
   }
 }
+

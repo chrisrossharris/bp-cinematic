@@ -4,8 +4,8 @@ import VideoScrollExperience from '../components/VideoScrollExperience.astro';
 ---
 
 <BaseLayout
-  title="Big Picture Co. | Strategic Clarity"
-  description="Big Picture Co. aligns what companies say, do, and signal through strategic evaluation."
+  title="Big Picture | Strategy & Design for Coherent Organizations"
+  description="Big Picture is a strategy and design practice that aligns what companies say, build, and signal."
 >
   <section class="split-intro ghost-grid" data-split-intro>
     <div class="intro-video-wrap" data-hero-film>
@@ -19,6 +19,7 @@ import VideoScrollExperience from '../components/VideoScrollExperience.astro';
         data-hero-media
       ></video>
       <div class="intro-vignette"></div>
+      <div class="hero-orbit" data-hero-orbit aria-hidden="true"></div>
       <div class="intro-seam" data-intro-seam></div>
       <div class="intro-shutter intro-shutter-top" data-intro-shutter-top></div>
       <div class="intro-shutter intro-shutter-bottom" data-intro-shutter-bottom></div>
@@ -49,13 +50,13 @@ import VideoScrollExperience from '../components/VideoScrollExperience.astro';
       </div>
 
       <div class="intro-copy container">
-        <p class="eyebrow mb-6 text-cream/70">Strategic Documentary Intro</p>
+        <p class="eyebrow mb-6 text-cream/70">Strategy &amp; Design Practice</p>
         <h1 class="max-w-5xl text-5xl leading-tight md:text-7xl">
           <span class="block" data-intro-left>Most companies don't have a marketing problem.</span>
           <span class="block" data-intro-right>They have a <span class="focus-word">clarity</span> problem.</span>
         </h1>
         <p class="readable mt-8 text-lg" data-intro-text>
-          Big Picture Co. evaluates whether your organization's identity, narrative, behavior, and signal are aligned. When they are not, growth gets expensive and trust decays quietly.
+          Big Picture evaluates whether your organization's identity, narrative, behavior, and signal are aligned. When they are not, growth gets expensive and trust decays quietly.
         </p>
         <a
           href="/contact"
@@ -219,6 +220,23 @@ import VideoScrollExperience from '../components/VideoScrollExperience.astro';
     z-index: 8;
   }
 
+  .hero-orbit {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: clamp(180px, 18vw, 320px);
+    aspect-ratio: 1;
+    margin-left: calc(clamp(180px, 18vw, 320px) / -2);
+    margin-top: calc(clamp(180px, 18vw, 320px) / -2);
+    border: 1px solid rgba(243, 236, 220, 0.24);
+    border-radius: 9999px;
+    z-index: 3;
+    opacity: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    box-shadow: 0 0 0 1px rgba(143, 168, 179, 0.14), 0 0 36px rgba(143, 168, 179, 0.18) inset;
+  }
+
   .intro-thumb {
     position: absolute;
     left: 50%;
@@ -254,6 +272,10 @@ import VideoScrollExperience from '../components/VideoScrollExperience.astro';
   }
 
   @media (max-width: 900px) {
+    .hero-orbit {
+      display: none;
+    }
+
     .intro-thumb {
       width: 38vw;
       height: 20vw;

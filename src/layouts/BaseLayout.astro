@@ -19,13 +19,19 @@ const currentPath = Astro.url.pathname;
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>
-  <body>
+  <body data-route={currentPath}>
     <Preloader />
     <SignalLines />
     <Header currentPath={currentPath} />
     <main id="swup" class="transition-fade main-wrap pt-20">
       <slot />
     </main>
+    <div class="transition-overlay" id="transition-overlay" aria-hidden="true"></div>
+    <div class="cinematic-cursor" id="cinematic-cursor" aria-hidden="true">
+      <div class="cinematic-cursor-ring"></div>
+      <div class="cinematic-cursor-dot"></div>
+      <span class="cinematic-cursor-label">DRAG THE FRAME</span>
+    </div>
     <Footer />
     <script>
       import '../scripts/main.ts';

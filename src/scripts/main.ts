@@ -12,10 +12,117 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 let lenis: Lenis | null = null;
 let swup: Swup | null = null;
 let rafId = 0;
+
+const cleanupTasks: Array<() => void> = [];
 const signalState = {
   topX: Number(sessionStorage.getItem('bp.signal.topX') ?? '0'),
   bottomX: Number(sessionStorage.getItem('bp.signal.bottomX') ?? '0')
 };
+
+function registerCleanup(fn: () => void) {
+  cleanupTasks.push(fn);
+}
+
+function cleanupPageEffects() {
+  while (cleanupTasks.length > 0) {
+    const task = cleanupTasks.pop();
+    task?.();
+  }
+}
+
+function normalizeRoute(route: string | undefined | null) {
+  if (!route) return '/';
+  if (route.length > 1 && route.endsWith('/')) return route.slice(0, -1);
+  return route;
+}
+
+function getCurrentRoute() {
+  return normalizeRoute(document.body.dataset.route);
+}
+
+function setCursorState(state: 'default' | 'hero') {
+  document.body.dataset.cursorState = state;
+}
+
+function initCinematicCursor() {
+  const cursor = document.getElementById('cinematic-cursor');
+  if (!cursor || prefersReducedMotion || window.matchMedia('(pointer: coarse)').matches) return;
+
+  let x = window.innerWidth / 2;
+  let y = window.innerHeight / 2;
+  let tx = x;
+  let ty = y;
+  let pointerActive = false;
+  let raf = 0;
+
+  const loop = () => {
+    tx += (x - tx) * 0.2;
+    ty += (y - ty) * 0.2;
+    cursor.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+    raf = requestAnimationFrame(loop);
+  };
+
+  const handleMove = (event: PointerEvent) => {
+    x = event.clientX;
+    y = event.clientY;
+
+    if (!pointerActive) {
+      pointerActive = true;
+      gsap.to(cursor, { autoAlpha: 1, duration: 0.35, ease: 'power2.out', overwrite: true });
+    }
+  };
+
+  const handleLeave = () => {
+    pointerActive = false;
+    setCursorState('default');
+    gsap.to(cursor, { autoAlpha: 0, duration: 0.28, ease: 'power2.out', overwrite: true });
+  };
+
+  const handleDown = () => {
+    setCursorState('default');
+  };
+
+  window.addEventListener('pointermove', handleMove, { passive: true });
+  window.addEventListener('pointerdown', handleDown);
+  document.addEventListener('mouseleave', handleLeave);
+  raf = requestAnimationFrame(loop);
+  setCursorState('default');
+
+  window.addEventListener('beforeunload', () => {
+    cancelAnimationFrame(raf);
+    window.removeEventListener('pointermove', handleMove);
+    window.removeEventListener('pointerdown', handleDown);
+    document.removeEventListener('mouseleave', handleLeave);
+  });
+}
+
+type TransitionProfile = {
+  leaveDuration: number;
+  enterDuration: number;
+  leaveEase: string;
+  enterEase: string;
+  overlayPeak: number;
+};
+
+function getTransitionProfile(route: string): TransitionProfile {
+  if (route === '/') {
+    return {
+      leaveDuration: 0.48,
+      enterDuration: 0.7,
+      leaveEase: 'power3.inOut',
+      enterEase: 'power4.out',
+      overlayPeak: 0.7
+    };
+  }
+
+  return {
+    leaveDuration: 0.34,
+    enterDuration: 0.52,
+    leaveEase: 'power2.in',
+    enterEase: 'power3.out',
+    overlayPeak: 0.5
+  };
+}
 
 function emitIntroReady() {
   window.dispatchEvent(new Event('bp:intro-ready'));
@@ -84,7 +191,7 @@ function initPreloader() {
 }
 
 function initLenis() {
-  if (prefersReducedMotion) return;
+  if (prefersReducedMotion || lenis) return;
 
   lenis = new Lenis({
     duration: 1.1,
@@ -137,8 +244,8 @@ function initSignalLines() {
     signalState.topX += velocity;
     signalState.bottomX -= velocity;
 
-    gsap.to(top, { x: signalState.topX, duration: 0.3, ease: 'power3.out' });
-    gsap.to(bottom, { x: signalState.bottomX, duration: 0.3, ease: 'power3.out' });
+    gsap.to(top, { x: signalState.topX, duration: 0.3, ease: 'power3.out', overwrite: true });
+    gsap.to(bottom, { x: signalState.bottomX, duration: 0.3, ease: 'power3.out', overwrite: true });
 
     lastY = currentY;
     sessionStorage.setItem('bp.signal.topX', String(signalState.topX));
@@ -161,6 +268,7 @@ function initHeroFilm() {
   const leftLine = document.querySelector<HTMLElement>('[data-intro-left]');
   const rightLine = document.querySelector<HTMLElement>('[data-intro-right]');
   const textBlocks = Array.from(document.querySelectorAll<HTMLElement>('[data-intro-text]'));
+  const orbit = document.querySelector<HTMLElement>('[data-hero-orbit]');
 
   if (!introSection || !heroFilm || !heroMedia || !topShutter || !bottomShutter || !seam || !leftLine || !rightLine) {
     return;
@@ -243,6 +351,99 @@ function initHeroFilm() {
         end: 'bottom top',
         scrub: true
       }
+    });
+
+    if (thumbTop && thumbBottom) {
+      gsap.to(thumbTop, {
+        yPercent: -24,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: introSection,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true
+        }
+      });
+
+      gsap.to(thumbBottom, {
+        yPercent: 24,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: introSection,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true
+        }
+      });
+    }
+
+    let pointerTween: gsap.core.Tween | null = null;
+
+    const handleMove = (event: PointerEvent) => {
+      const bounds = introSection.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+
+      const x = (event.clientX - bounds.left) / bounds.width;
+      const y = (event.clientY - bounds.top) / bounds.height;
+      const tx = (x - 0.5) * 28;
+      const ty = (y - 0.5) * 20;
+
+      pointerTween?.kill();
+      pointerTween = gsap.to([heroMedia, leftLine, rightLine], {
+        x: (index) => (index === 0 ? tx * 0.4 : tx * 0.85),
+        y: (index) => (index === 0 ? ty * 0.35 : ty * 0.7),
+        duration: 0.6,
+        ease: 'power2.out',
+        overwrite: true
+      });
+
+      if (orbit) {
+        gsap.to(orbit, {
+          x: tx,
+          y: ty,
+          opacity: 1,
+          duration: 0.45,
+          ease: 'power2.out',
+          overwrite: true
+        });
+      }
+    };
+
+    const handleEnter = () => {
+      setCursorState('hero');
+    };
+
+    const handleLeave = () => {
+      setCursorState('default');
+      pointerTween?.kill();
+      gsap.to([heroMedia, leftLine, rightLine], {
+        x: 0,
+        y: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+        overwrite: true
+      });
+
+      if (orbit) {
+        gsap.to(orbit, {
+          x: 0,
+          y: 0,
+          opacity: 0,
+          duration: 0.45,
+          ease: 'power2.out',
+          overwrite: true
+        });
+      }
+    };
+
+    introSection.addEventListener('pointerenter', handleEnter);
+    introSection.addEventListener('pointermove', handleMove, { passive: true });
+    introSection.addEventListener('pointerleave', handleLeave);
+    registerCleanup(() => {
+      introSection.removeEventListener('pointerenter', handleEnter);
+      introSection.removeEventListener('pointermove', handleMove);
+      introSection.removeEventListener('pointerleave', handleLeave);
+      setCursorState('default');
     });
   }
 }
@@ -328,7 +529,7 @@ function initFrameworkPillars() {
     const button = card.querySelector<HTMLButtonElement>('button[data-toggle]');
     if (!button) return;
 
-    button.addEventListener('click', () => {
+    const handleToggle = () => {
       const state = Flip.getState(cards);
       const wasOpen = card.dataset.open === 'true';
 
@@ -350,8 +551,129 @@ function initFrameworkPillars() {
           nested: true
         });
       }
-    });
+    };
+
+    button.addEventListener('click', handleToggle);
+    registerCleanup(() => button.removeEventListener('click', handleToggle));
   });
+}
+
+function runLeaveTransition(route: string) {
+  const main = document.getElementById('swup');
+  const overlay = document.getElementById('transition-overlay');
+  if (!main || prefersReducedMotion) return;
+
+  const profile = getTransitionProfile(route);
+
+  const tl = gsap.timeline();
+
+  if (route === '/') {
+    const topShutter = document.querySelector<HTMLElement>('[data-intro-shutter-top]');
+    const bottomShutter = document.querySelector<HTMLElement>('[data-intro-shutter-bottom]');
+
+    if (topShutter && bottomShutter) {
+      tl.to(topShutter, { yPercent: 0, duration: profile.leaveDuration, ease: profile.leaveEase }, 0)
+        .to(bottomShutter, { yPercent: 0, duration: profile.leaveDuration, ease: profile.leaveEase }, 0);
+    }
+
+    if (overlay) {
+      tl.fromTo(
+        overlay,
+        { autoAlpha: 0 },
+        { autoAlpha: profile.overlayPeak, duration: profile.leaveDuration * 0.8, ease: 'power2.out' },
+        0.02
+      );
+    }
+
+    tl.to(main, { autoAlpha: 0.16, y: 18, duration: profile.leaveDuration * 0.85, ease: 'power2.in' }, 0.08);
+    return;
+  }
+
+  if (overlay) {
+    tl.fromTo(
+      overlay,
+      { autoAlpha: 0 },
+      { autoAlpha: profile.overlayPeak, duration: profile.leaveDuration * 0.85, ease: 'power2.out' },
+      0
+    );
+  }
+
+  tl.to(main, { autoAlpha: 0.12, y: 14, duration: profile.leaveDuration, ease: profile.leaveEase }, 0);
+}
+
+function runEnterTransition() {
+  const route = getCurrentRoute();
+  const main = document.getElementById('swup');
+  const overlay = document.getElementById('transition-overlay');
+  if (!main) return;
+
+  if (prefersReducedMotion) {
+    gsap.set(main, { clearProps: 'all' });
+    return;
+  }
+
+  const profile = getTransitionProfile(route);
+  const tl = gsap.timeline();
+
+  if (overlay) {
+    tl.fromTo(
+      overlay,
+      { autoAlpha: route === '/' ? profile.overlayPeak : profile.overlayPeak * 0.85 },
+      { autoAlpha: 0, duration: profile.enterDuration, ease: 'power3.out' },
+      0
+    );
+  }
+
+  tl.fromTo(
+    main,
+    { autoAlpha: 0, y: route === '/' ? 22 : 16 },
+    { autoAlpha: 1, y: 0, duration: profile.enterDuration, ease: profile.enterEase },
+    0.04
+  );
+
+  if (route === '/') {
+    const staged = [
+      '[data-intro-left]',
+      '[data-intro-right]',
+      '[data-intro-text]',
+      '[data-intro-thumb-top]',
+      '[data-intro-thumb-bottom]'
+    ]
+      .flatMap((selector) => Array.from(document.querySelectorAll<HTMLElement>(selector)))
+      .filter(Boolean);
+
+    if (staged.length > 0) {
+      gsap.fromTo(
+        staged,
+        { autoAlpha: 0, y: 22 },
+        { autoAlpha: 1, y: 0, duration: 0.92, stagger: 0.08, ease: 'power4.out', delay: 0.14 }
+      );
+    }
+
+    return;
+  }
+
+  const headline = document.querySelector<HTMLElement>('h1, h2');
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('.panel')).slice(0, 4);
+
+  if (headline) {
+    gsap.fromTo(headline, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.65, ease: 'power3.out', delay: 0.1 });
+  }
+
+  if (panels.length > 0) {
+    gsap.fromTo(
+      panels,
+      { autoAlpha: 0, y: 18 },
+      { autoAlpha: 1, y: 0, duration: 0.65, stagger: 0.05, ease: 'power2.out', delay: 0.15 }
+    );
+  }
+}
+
+function initializePageFeatures() {
+  initHeroFilm();
+  initReveals();
+  initVideoScrollEffects();
+  initFrameworkPillars();
 }
 
 function initSwup() {
@@ -364,18 +686,17 @@ function initSwup() {
   });
 
   swup.hooks.on('visit:start', () => {
-    if (prefersReducedMotion) return;
-    gsap.to('#swup', { opacity: 0.15, y: 18, duration: 0.32, ease: 'power2.in' });
+    runLeaveTransition(getCurrentRoute());
   });
 
   swup.hooks.on('content:replace', () => {
+    cleanupPageEffects();
     ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+
     requestAnimationFrame(() => {
-      initHeroFilm();
-      initReveals();
-      initVideoScrollEffects();
-      initFrameworkPillars();
-      gsap.fromTo('#swup', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' });
+      initializePageFeatures();
+      runEnterTransition();
+      ScrollTrigger.refresh();
     });
   });
 }
@@ -383,17 +704,17 @@ function initSwup() {
 function bootstrap() {
   initPreloader();
   initLenis();
+  initCinematicCursor();
   initSignalLines();
-  initHeroFilm();
-  initReveals();
-  initVideoScrollEffects();
-  initFrameworkPillars();
+  initializePageFeatures();
   initSwup();
+  runEnterTransition();
 }
 
 bootstrap();
 
 window.addEventListener('beforeunload', () => {
+  cleanupPageEffects();
   if (rafId) cancelAnimationFrame(rafId);
   lenis?.destroy();
 });
